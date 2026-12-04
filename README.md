@@ -63,7 +63,27 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```
 
 To drive a browser that is already running, swap the launch line for
-`Browser::connect("http://localhost:9222").await?`.
+`Browser::connect("http://localhost:9222").await?`. An HTTP(S) address uses
+`/json/version` to discover the WebSocket endpoint.
+
+### Connect to a hosted browser over WSS
+
+Add `chrome_tls_connection` to the features on your `chromey` dependency to
+connect over `wss://`:
+
+```toml
+chromey = { version = "3", features = ["chrome_tls_connection"] }
+```
+
+Pass the complete browser WebSocket URL to `Browser::connect`, including its
+path and query, and keep credential-bearing URLs out of logs. For one example
+of where a hosted browser issues this URL, see the
+[Cloudbrowser connection guide](https://cloudbrowser.tv/docs/connections).
+
+Keep polling the returned handler while issuing commands such as
+`browser.version().await?`. To disconnect while leaving externally managed
+Chrome running, drop the browser handle and stop polling the handler. Call
+`browser.close()` only when you intend to close Chrome.
 
 ## Why it is fast
 
@@ -114,6 +134,7 @@ Turn these on with Cargo feature flags.
 |---|---|
 | `simd` | SIMD parsing of CDP messages. Default. |
 | `parallel-handler` | One task per page behind a router. |
+| `chrome_tls_connection` | Opens browser WebSocket connections over TLS (`wss://`). |
 | `adblock` | Network and cosmetic ad blocking. |
 | `adblock_easylist` | Bundles the EasyList filter lists. |
 | `firewall-default` / `firewall-rustls` | Blocks requests by domain or pattern. |
