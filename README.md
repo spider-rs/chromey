@@ -191,6 +191,12 @@ chromiumoxide = { package = "chromey", version = "3" }
 The four support crates moved too. They are now `chromey_types`, `chromey_pdl`,
 `chromey_cdp` and `chromey_fetcher`. See [CHANGELOG.md](CHANGELOG.md) for the full list.
 
+## Also from Spider
+
+Spider Shield is a free firewall for Mac, Windows, Linux and Android. It blocks ads, trackers and malware in every app, where a browser extension covers only the browser. Instead of a subscription, Shield shares a little of your spare bandwidth so Spider's customers can load public websites.
+
+[Get Spider Shield](https://spider.cloud/shield/?utm_source=github&utm_medium=readme&utm_campaign=shield-oss&utm_content=chromey)
+
 ## License
 
 Licensed under either of
